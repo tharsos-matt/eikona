@@ -59,7 +59,13 @@ export default async function PostPage({ params }: PageProps<'/[slug]'>) {
         </header>
 
         <div className="intro">
-          <Blurb />
+          {/* The note stays folded so the photos lead; one click opens it. */}
+          <details className="notes">
+            <summary className="notes-summary">My notes</summary>
+            <div className="notes-body">
+              <Blurb />
+            </div>
+          </details>
           {post.location ? <p className="post-location">{post.location}</p> : null}
         </div>
 

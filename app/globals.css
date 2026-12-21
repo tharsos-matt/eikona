@@ -211,6 +211,7 @@ a {
 }
 
 .signup-summary:focus-visible,
+.notes-summary:focus-visible,
 .signup-line button:focus-visible {
   outline: 1px solid var(--foreground);
   outline-offset: 4px;
@@ -282,6 +283,46 @@ a {
 
 .intro p:last-child {
   margin-bottom: 0;
+}
+
+/* Same face as .signup-summary: a quiet label that opens the note. */
+.notes-summary {
+  display: inline-block;
+  padding: 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  list-style: none;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.notes-summary::-webkit-details-marker {
+  display: none;
+}
+
+.notes-summary::after {
+  content: '+';
+  margin-left: 10px;
+}
+
+.notes[open] .notes-summary::after {
+  content: '\2212';
+}
+
+.notes-summary:hover,
+.notes[open] .notes-summary {
+  color: var(--foreground);
+}
+
+.notes-body {
+  margin-top: 24px;
+}
+
+.notes + .post-location {
+  margin-top: 24px;
 }
 
 .post-location {
