@@ -8,6 +8,19 @@ const nextConfig = {
     // them. This keeps the URLs plain /photos/*.jpg.
     unoptimized: true,
   },
+  async headers() {
+    return [
+      {
+        source: '/photos/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=86400, stale-while-revalidate=604800',
+          },
+        ],
+      },
+    ]
+  },
 }
 
 const withMDX = createMDX({
