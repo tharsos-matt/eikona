@@ -31,6 +31,7 @@ export default function AboutPage() {
 
         <div className="intro">
           <p>Exploring 35mm film photography and documenting my experience with a 1974 Minolta SRT 102. No editing on the photos, trying to capture what I find interesting, as it is.</p>
+          <p>My intention is to document my progress and hopefully become a better photographer. I&apos;ll do a little writing as well. If we are lucky, I might even say something profound on occasion.</p>
         </div>
       </article>
     </main>
