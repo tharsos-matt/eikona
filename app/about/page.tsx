@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { SITE_NAME } from '@/lib/site'
+import { SignupForm } from '../signup-form'
 
 export const metadata: Metadata = {
   title: 'About',
@@ -10,13 +11,17 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <main className="site-shell">
-      <header className="site-header">
+      <header className="site-header site-header-home">
         <Link className="site-title" href="/">
           {SITE_NAME}
         </Link>
         <Link className="site-nav" href="/about" aria-current="page">
           About
         </Link>
+        <details className="signup-disclosure">
+          <summary className="signup-summary">Subscribe</summary>
+          <SignupForm />
+        </details>
       </header>
 
       <article>

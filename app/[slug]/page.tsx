@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { getPost, getPostSlugs, groupPhotosByFilm } from '@/lib/posts'
 import { SITE_NAME } from '@/lib/site'
+import { SignupForm } from '../signup-form'
 
 export const dynamicParams = false
 
@@ -43,13 +44,17 @@ export default async function PostPage({ params }: PageProps<'/[slug]'>) {
 
   return (
     <main className="site-shell post-shell">
-      <header className="site-header">
+      <header className="site-header site-header-home">
         <Link className="site-title" href="/">
           {SITE_NAME}
         </Link>
         <Link className="site-nav" href="/about">
           About
         </Link>
+        <details className="signup-disclosure">
+          <summary className="signup-summary">Subscribe</summary>
+          <SignupForm />
+        </details>
       </header>
 
       <article>
