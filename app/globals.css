@@ -287,7 +287,8 @@ a {
 
 /* Same face as .signup-summary: a quiet label that opens the note. */
 .notes-summary {
-  display: inline-block;
+  display: flex;
+  align-items: center;
   padding: 0;
   color: #a5a5a1;
   font-size: 12px;
@@ -303,17 +304,17 @@ a {
 /* A faint light passes across the closed label every 2s; still for reduced motion. */
 @keyframes notes-shimmer {
   from {
-    background-position: 150% 0;
+    background-position: -140px 0;
   }
   to {
-    background-position: -50% 0;
+    background-position: 140px 0;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .notes:not([open]) .notes-summary {
-    background: linear-gradient(100deg, #a5a5a1 0%, #a5a5a1 40%, #f0f0ec 50%, #a5a5a1 60%, #a5a5a1 100%);
-    background-size: 250% 100%;
+    background: linear-gradient(100deg, transparent 30%, #f0f0ec 50%, transparent 70%) no-repeat, #a5a5a1;
+    background-size: 140px 100%;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -333,7 +334,24 @@ a {
 
 .notes-summary::after {
   content: '+';
+  order: 1;
   margin-left: 10px;
+  font-size: 15px;
+  line-height: 1;
+}
+
+/* A hairline runs from the marker to the column edge, fading out. */
+.notes-summary::before {
+  content: '';
+  order: 2;
+  flex: 1 1 auto;
+  height: 1px;
+  margin-left: 16px;
+  background: linear-gradient(90deg, rgba(165, 165, 161, 0.45), rgba(165, 165, 161, 0.08));
+}
+
+.notes[open] .notes-summary::before {
+  background: linear-gradient(90deg, rgba(211, 211, 208, 0.5), rgba(211, 211, 208, 0.1));
 }
 
 .notes[open] .notes-summary::after {
@@ -348,6 +366,24 @@ a {
 
 .notes-body {
   margin-top: 24px;
+}
+
+/* The note eases in when opened; it appears at once for reduced motion. */
+@keyframes notes-open {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .notes[open] .notes-body {
+    animation: notes-open 420ms ease-out;
+  }
 }
 
 .notes + .post-location {
