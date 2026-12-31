@@ -289,7 +289,7 @@ a {
 .notes-summary {
   display: inline-block;
   padding: 0;
-  color: var(--muted);
+  color: #a5a5a1;
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 0.1em;
@@ -297,6 +297,34 @@ a {
   list-style: none;
   text-transform: uppercase;
   cursor: pointer;
+  text-shadow: 0 0 8px rgba(211, 211, 208, 0.25);
+}
+
+/* A faint light passes across the closed label every 2s; still for reduced motion. */
+@keyframes notes-shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .notes:not([open]) .notes-summary {
+    background: linear-gradient(100deg, #a5a5a1 0%, #a5a5a1 40%, #f0f0ec 50%, #a5a5a1 60%, #a5a5a1 100%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: notes-shimmer 2s ease-in-out infinite;
+  }
+
+  .notes:not([open]) .notes-summary:hover {
+    background: none;
+    color: var(--foreground);
+    animation: none;
+  }
 }
 
 .notes-summary::-webkit-details-marker {
@@ -315,6 +343,7 @@ a {
 .notes-summary:hover,
 .notes[open] .notes-summary {
   color: var(--foreground);
+  text-shadow: 0 0 10px rgba(211, 211, 208, 0.35);
 }
 
 .notes-body {
