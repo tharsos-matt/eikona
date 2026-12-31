@@ -29,6 +29,8 @@ export type Post = {
   description?: string
   /** Shown on the index and at the top of the email */
   lead: Photo
+  /** Optional evening photo on the index */
+  eveningLead?: Photo
   photos: Photo[]
   /** The MDX body, frontmatter stripped — used for the feed excerpt */
   body: string
@@ -107,6 +109,16 @@ function readPost(slug: string): Post {
     throw new Error(`${slug}: "lead" (${leadSrc}) is not one of "photos"`)
   }
 
+  let eveningLead: Photo | undefined
+  if (data.eveningLead !== undefined) {
+    eveningLead = photos.find((photo) => photo.src === data.eveningLead)
+    if (!eveningLead) {
+      throw new Error(
+        `${slug}: "eveningLead" (${String(data.eveningLead)}) is not one of "photos"`
+      )
+    }
+  }
+
   return {
     slug,
     title: data.title,
@@ -122,6 +134,7 @@ function readPost(slug: string): Post {
       ? { description: data.description }
       : {}),
     lead,
+    ...(eveningLead ? { eveningLead } : {}),
     photos,
     body: content,
   }

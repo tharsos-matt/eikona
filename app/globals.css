@@ -235,6 +235,16 @@ a {
   object-fit: cover;
 }
 
+/* Without JavaScript the normal lead shows. */
+.index-entry img.lead-evening,
+.index-list[data-daypart='evening'] .index-entry img.lead-day {
+  display: none;
+}
+
+.index-list[data-daypart='evening'] .index-entry img.lead-evening {
+  display: block;
+}
+
 .entry-meta {
   display: flex;
   align-items: baseline;

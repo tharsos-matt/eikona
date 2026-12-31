@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { getAllPosts } from '@/lib/posts'
 import { SITE_NAME } from '@/lib/site'
+import { LeadDaypart } from './lead-daypart'
 import { SignupForm } from './signup-form'
 import { SPLASH_ID, SplashIntro, splashInit } from './splash-intro'
 
@@ -35,17 +36,37 @@ export default function HomePage() {
           </details>
         </header>
 
-        <section aria-label="Journal entries" className="index-list">
+        <section
+          aria-label="Journal entries"
+          className="index-list"
+          suppressHydrationWarning
+        >
+          {posts.some((post) => post.eveningLead) && <LeadDaypart />}
           {posts.map((post, index) => (
             <Link key={post.slug} href={`/${post.slug}`} className="index-entry">
-              <Image
-                src={post.lead.src}
-                alt={post.lead.alt}
-                width={post.lead.width}
-                height={post.lead.height}
-                sizes="(max-width: 900px) 100vw, 900px"
-                priority={index === 0}
-              />
+              {(post.eveningLead ? [post.lead, post.eveningLead] : [post.lead]).map(
+                (photo, variant) => (
+                  <Image
+                    key={variant}
+                    className={
+                      post.eveningLead
+                        ? variant === 0
+                          ? 'lead-day'
+                          : 'lead-evening'
+                        : undefined
+                    }
+                    src={photo.src}
+                    alt={photo.alt}
+                    width={photo.width}
+                    height={photo.height}
+                    sizes="(max-width: 900px) 100vw, 900px"
+                    priority={!post.eveningLead && index === 0}
+                    fetchPriority={
+                      post.eveningLead && index === 0 ? 'high' : undefined
+                    }
+                  />
+                )
+              )}
               <div className="entry-meta">
                 <h2>{post.title}</h2>
                 <time dateTime={post.date}>{post.displayDate}</time>

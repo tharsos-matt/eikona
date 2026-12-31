@@ -53,6 +53,7 @@ A post is one folder of content plus one folder of photos.
    | `title`       | yes      |                                                                     |
    | `date`        | yes      | `yyyy-mm-dd`; posts are listed newest first                         |
    | `lead`        | no       | Must be one of `photos`; defaults to the first. Used on the index.  |
+   | `eveningLead` | no       | Must be one of `photos`. Shown on the index from 18:00 to 05:59 in the visitor's local time; `lead` shows from 06:00 to 17:59. |
    | `photos`      | yes      | 4–5 reads best. `alt` and `film` required on each; `caption` optional. |
    | `location`    | no       | One line under the blurb, and in the email                          |
    | `description` | no       | Page metadata and the RSS `<description>`; falls back to the blurb  |
@@ -65,7 +66,7 @@ A post is one folder of content plus one folder of photos.
    appears, and prints the stock name above its group. A mixed roll just means
    different `film` values — nothing else to set up.
 
-A missing photo, missing alt text, or a `lead` that isn't in `photos` fails the
+A missing photo, missing alt text, or a `lead` or `eveningLead` that isn't in `photos` fails the
 build with a message naming the post.
 
 ## Environment variables
