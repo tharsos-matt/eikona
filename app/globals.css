@@ -318,7 +318,7 @@ a {
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    animation: notes-shimmer 2s ease-in-out infinite;
+    animation: notes-shimmer 2.5s ease-in-out infinite;
   }
 
   .notes:not([open]) .notes-summary:hover {
